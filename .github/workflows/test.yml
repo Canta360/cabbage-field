@@ -23,4 +23,7 @@ jobs:
           for name, size in ("wide", (1692, 472)), ("narrow", (960, 860)):
               assert Image.open(f"cabbage-field/{name}.webp").size == size
               assert Image.open(f"cabbage-field/{name}-still.webp").size == size
+          for name, size in ("wide", (1692, 472)), ("narrow", (800, 716)):
+              image = Image.open(f"cabbage-field/{name}.avif")
+              assert image.size == size and image.n_frames > 1
           PY

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Draw your GitHub contributions as a field of cabbages.
 
-Writes four WebP images: wide.webp and narrow.webp (animated), and
-wide-still.webp and narrow-still.webp (first frame only).
+Writes two animations, wide and narrow, each as a small AVIF and as a WebP for
+browsers without AVIF, plus wide-still.webp and narrow-still.webp (first frame
+only).
 """
 import argparse
 import json
@@ -33,6 +34,7 @@ STEPS = 40
 
 SIZES = [0, 0.46, 0.64, 0.82, 1.0]  # cabbage size for each contribution level
 SCALE = 2  # images are drawn at twice their display size
+NARROW_AVIF = (800, 716)  # phones do not need the full size
 FPS = 25
 HOLD_MS = 3400  # how long the full field stays still
 ROLL_ACCEL = 430  # px/s^2
@@ -202,9 +204,13 @@ def render(name, weeks, title, lines, seed, out):
     count = math.ceil(end * FPS) if cabbages else 1
     frames = [frame(index / FPS) for index in range(count)]
     frames[0].save(out / f"{name}-still.webp", quality=90, method=6)
+    durations = [HOLD_MS] + [1000 // FPS] * (count - 1)
     frames[0].save(out / f"{name}.webp", save_all=True, append_images=frames[1:],
-                   duration=[HOLD_MS] + [1000 // FPS] * (count - 1), loop=0,
-                   quality=62, method=3)
+                   duration=durations, loop=0, quality=62, method=3)
+    if name == "narrow":
+        frames = [f.resize(NARROW_AVIF, Image.Resampling.LANCZOS) for f in frames]
+    frames[0].save(out / f"{name}.avif", save_all=True, append_images=frames[1:],
+                   duration=durations, quality=50, speed=6)
 
 
 def main():
@@ -239,7 +245,7 @@ def main():
                 for name in LAYOUTS]
         for job in jobs:
             job.result()
-    for path in sorted(args.out.glob("*.webp")):
+    for path in sorted([*args.out.glob("*.avif"), *args.out.glob("*.webp")]):
         print(f"{path} ({path.stat().st_size // 1024} KB)")
 
 
