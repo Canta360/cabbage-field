@@ -1,0 +1,26 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        with:
+          text: |
+            Drawn on GitHub Actions
+            from real contributions.
+      - name: Check the images
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          for name, size in ("wide", (1692, 472)), ("narrow", (960, 860)):
+              assert Image.open(f"cabbage-field/{name}.webp").size == size
+              assert Image.open(f"cabbage-field/{name}-still.webp").size == size
+          PY
