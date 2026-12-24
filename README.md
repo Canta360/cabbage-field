@@ -2,7 +2,7 @@
 
 Your GitHub contributions as a field of cabbages, for your profile README. Busier days grow bigger cabbages. They roll away, then grow back.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/wide-still.webp"><img src="docs/wide.webp" alt="A greeting next to a grid of cabbages, one for each day with contributions" width="100%"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/wide-still.webp"><source type="image/avif" srcset="docs/wide.avif"><img src="docs/wide.webp" alt="A greeting next to a grid of cabbages, one for each day with contributions" width="100%"></picture>
 
 ## Add it to your profile
 
@@ -44,13 +44,15 @@ Your GitHub contributions as a field of cabbages, for your profile README. Busie
    ```html
    <picture>
      <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/YOU/YOU/cabbage-field/narrow-still.webp">
+     <source type="image/avif" media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/YOU/YOU/cabbage-field/narrow.avif">
      <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/YOU/YOU/cabbage-field/narrow.webp">
      <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/YOU/YOU/cabbage-field/wide-still.webp">
+     <source type="image/avif" srcset="https://raw.githubusercontent.com/YOU/YOU/cabbage-field/wide.avif">
      <img src="https://raw.githubusercontent.com/YOU/YOU/cabbage-field/wide.webp" alt="Hi, I'm Your Name." width="100%">
    </picture>
    ```
 
-The field is redrawn once a day. The `cabbage-field` branch holds only the images and is replaced each time, so your repository does not grow and your main branch is left alone.
+Browsers that support AVIF get a file less than half the size; the rest get WebP. The field is redrawn once a day. The `cabbage-field` branch holds only the images and is replaced each time, so your repository does not grow and your main branch is left alone.
 
 ## Options
 
